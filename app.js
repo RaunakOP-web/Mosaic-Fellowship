@@ -513,7 +513,7 @@ if (typeof document !== 'undefined') {
       var M = r.months;
 
       $('planContext').textContent = 'Stage ' + r.stage.num + ': ' + r.stage.label + '. ' +
-        formatINR(r.budget) + ' a month, ' + M + '-month course (assumed).';
+        formatINR(r.budget) + ' a month, ' + M + '‑month course (assumed).';
 
       Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (i) {
         i.checked = i.value === r.mode;
