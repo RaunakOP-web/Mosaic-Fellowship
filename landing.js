@@ -38,40 +38,79 @@
   var svg = document.getElementById('strandSvg');
   var NS = 'http://www.w3.org/2000/svg';
   var strands = [];
-  var seed = 7;
+  var seed = 11;
   function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function el(name, attrs) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
 
+  // A close-up of the scalp: follicles across the whole patch. Each month more
+  // follicles sprout combed strands, and every strand grows longer and thicker.
   function buildStrands() {
     if (!svg) return;
-    var cx = 280, cy = 330, rx = 250, ry = 220;
-    var scalp = document.createElementNS(NS, 'ellipse');
-    scalp.setAttribute('class', 'scalp');
-    scalp.setAttribute('cx', cx); scalp.setAttribute('cy', cy);
-    scalp.setAttribute('rx', rx); scalp.setAttribute('ry', ry);
-    svg.appendChild(scalp);
+    var W = 560, H = 320;
+    var defs = el('defs', {});
+    var clip = el('clipPath', { id: 'scalpClip' });
+    clip.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, rx: 12 }));
+    defs.appendChild(clip);
+    svg.appendChild(defs);
+    var g = el('g', { 'clip-path': 'url(#scalpClip)' });
+    svg.appendChild(g);
+    g.appendChild(el('rect', { class: 'skin', x: 0, y: 0, width: W, height: H }));
 
-    var count = 120;
-    for (var i = 0; i < count; i++) {
-      // Roots spread along the top of the scalp, a little denser at the sides.
-      var a = Math.PI * (1.08 + 0.84 * ((i + rand() * 0.9) / count));
-      var x = cx + rx * Math.cos(a) * 0.97, y = cy + ry * Math.sin(a) * 0.97;
-      var nx = Math.cos(a) / rx, ny = Math.sin(a) / ry, nl = Math.sqrt(nx * nx + ny * ny);
-      nx /= nl; ny /= nl;
-      var len = 46 + rand() * 46;
-      var sweep = 0.55 + rand() * 0.35; // strands lean towards the right, like combed hair
-      var ex = x + nx * len + sweep * len * 0.55, ey = y + ny * len * 0.85;
-      var qx = x + nx * len * 0.55, qy = y + ny * len * 0.55;
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('class', 'strand');
-      p.setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
-      p.style.transformOrigin = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-      p.style.opacity = '0';
-      // About a third of strands are there from month 1 (thinning hair); the rest arrive over the course.
-      var r = rand();
-      var appear = r < 0.36 ? 1 : 2 + Math.floor((r - 0.36) / 0.64 * 5);
-      strands.push({ el: p, appear: appear, tone: 0.55 + rand() * 0.4 });
-      svg.appendChild(p);
+    var cols = 17, rows = 10, list = [];
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var x = (c + 0.5 + (rand() - 0.5) * 0.8) * (W / cols) - 40;
+        var y = (r + 0.5 + (rand() - 0.5) * 0.8) * (H / rows) + 30;
+        list.push({ x: x, y: y });
+      }
     }
+    // Follicle dots are always visible, so early months look sparse rather than empty.
+    var dots = el('g', { class: 'follicles' });
+    list.forEach(function (f) {
+      dots.appendChild(el('ellipse', { cx: f.x.toFixed(1), cy: f.y.toFixed(1), rx: 1.6, ry: 1.1 }));
+    });
+    g.appendChild(dots);
+
+    // Draw from the top of the patch down so lower strands overlap the ones above.
+    list.sort(function (a, b) { return a.y - b.y; });
+    list.forEach(function (f) {
+      var count = rand() < 0.35 ? 2 : 1;
+      for (var k = 0; k < count; k++) {
+        var len = 58 + rand() * 62;
+        var ang = (-58 + (rand() - 0.5) * 22) * Math.PI / 180; // combed up and to the right
+        var bend = 0.18 + rand() * 0.2;
+        var x0 = f.x + (k ? 1.5 : 0), y0 = f.y;
+        var ex = x0 + Math.cos(ang) * len, ey = y0 + Math.sin(ang) * len;
+        // Control point pulls the strand into a gentle arc that falls back down at the tip.
+        var cx = x0 + Math.cos(ang) * len * 0.55 - Math.sin(ang) * len * bend;
+        var cy = y0 + Math.sin(ang) * len * 0.55 + Math.cos(ang) * len * bend * 0.3;
+        var origin = x0.toFixed(1) + 'px ' + y0.toFixed(1) + 'px';
+        var sway = el('g', { class: 'sway' });
+        sway.style.transformOrigin = origin;
+        sway.style.animationDelay = (-rand() * 6).toFixed(2) + 's';
+        sway.style.animationDuration = (4.5 + rand() * 3).toFixed(2) + 's';
+        var p = el('path', {
+          class: 'strand',
+          d: 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1)
+        });
+        p.style.transformOrigin = origin;
+        p.style.transitionDelay = Math.round(rand() * 260) + 'ms';
+        p.style.opacity = '0';
+        p.style.transform = 'scale(0.2)';
+        // Roughly a third of follicles still have hair in month 1; regrowth peaks around months 4 and 5.
+        var q = rand();
+        var appear = q < 0.32 ? 1 : q < 0.44 ? 2 : q < 0.58 ? 3 : q < 0.78 ? 4 : q < 0.92 ? 5 : 6;
+        var tone = 0.5 + rand() * 0.42;
+        if (rand() < 0.35) p.setAttribute('class', 'strand warm');
+        sway.appendChild(p);
+        g.appendChild(sway);
+        strands.push({ el: p, appear: appear, tone: tone });
+      }
+    });
   }
 
   var notes = {
@@ -86,8 +125,9 @@
   function showMonth(m) {
     strands.forEach(function (s) {
       var visible = m >= s.appear;
-      var grow = s.appear === 1 ? 0.55 + 0.45 * (m - 1) / (COURSE - 1) : Math.min(1, 0.3 + 0.26 * (m - s.appear));
-      s.el.style.opacity = visible ? String(s.tone) : '0';
+      // Existing hair thickens from 55% to full; new hair starts small and grows each month.
+      var grow = s.appear === 1 ? 0.55 + 0.45 * (m - 1) / (COURSE - 1) : Math.min(1, 0.34 + 0.22 * (m - s.appear));
+      s.el.style.opacity = visible ? s.tone.toFixed(2) : '0';
       s.el.style.transform = 'scale(' + (visible ? grow : 0.2).toFixed(3) + ')';
     });
     all('.months button').forEach(function (b) {
@@ -101,30 +141,46 @@
 
   buildStrands();
   var playing = null;
+  var replay = document.getElementById('strandReplay');
+  function stop() { if (playing) { clearInterval(playing); playing = null; } }
+  function play() {
+    stop();
+    var m = 1;
+    showMonth(1);
+    if (replay) replay.hidden = true;
+    playing = setInterval(function () {
+      m++;
+      showMonth(m);
+      if (m >= COURSE) { stop(); if (replay) replay.hidden = false; }
+    }, 1100);
+  }
   all('.months button').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (playing) { clearInterval(playing); playing = null; }
+      stop();
+      if (replay) replay.hidden = false;
       showMonth(Number(b.getAttribute('data-m')));
     });
   });
+  if (replay) replay.addEventListener('click', play);
 
+  var fig = document.querySelector('.strands');
   // One authored moment: play the course once when the visual first comes into view.
   if (reduce || !('IntersectionObserver' in window)) {
     showMonth(COURSE);
+    if (replay) replay.hidden = false;
   } else {
     showMonth(1);
-    var fig = document.querySelector('.strands');
     var seen = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       seen.disconnect();
-      var m = 1;
-      playing = setInterval(function () {
-        m++;
-        showMonth(m);
-        if (m >= COURSE) { clearInterval(playing); playing = null; }
-      }, 900);
+      setTimeout(play, 300);
     }, { threshold: 0.4 });
     seen.observe(fig);
+    // The idle sway is a loop, so it only runs while the visual is on screen.
+    var onScreen = new IntersectionObserver(function (entries) {
+      fig.classList.toggle('live', entries[0].isIntersecting);
+    }, { threshold: 0 });
+    onScreen.observe(fig);
   }
 
   /* ---------- Scroll reveals (once each) ---------- */

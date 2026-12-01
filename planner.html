@@ -109,7 +109,8 @@
   .segmented { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: var(--s-200) 0; padding: var(--s-50); background: var(--tint-2); border-radius: 16px; }
   .segmented::before { content: ""; position: absolute; top: var(--s-50); bottom: var(--s-50); left: var(--s-50); width: calc(50% - var(--s-50)); background: #fff; border-radius: 12px; box-shadow: var(--shadow-1); }
   .segmented[data-mode="minimum"]::before { transform: translateX(100%); }
-  .segmented label { position: relative; }
+  .segmented label { position: relative; display: flex; }
+  .segmented label > span { flex: 1; }
   .segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; }
   .segmented span { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: var(--s-75) var(--s-100); border-radius: 12px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--muted); }
   .segmented input:checked + span { color: var(--navy); }
@@ -243,9 +244,9 @@
 <a class="skip button-sm" href="#main">Skip to content</a>
 
 <header class="nav planner-nav" aria-label="Main">
-  <a class="brand title-3" href="index.html">
+  <a class="brand title-3" href="index.html" aria-label="Routine Planner home">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#143461"/><path d="M9 24c1-7 3-12 7-15M16 24c0-6 1-10 3-13M22 24c0-5-1-8-2-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    Routine Planner
+    <span class="brand-name">Routine Planner</span>
   </a>
   <div class="progress" id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-describedby="progressLabel">
     <ol class="steps caption-1" aria-hidden="true"><li class="current">Stage</li><li>Budget</li><li>Plan</li></ol>

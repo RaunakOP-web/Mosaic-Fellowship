@@ -28,8 +28,14 @@
   /* Hair strand visual */
   .strands { margin: 0; background: var(--tint); border: 1px solid var(--line); border-radius: 24px; padding: var(--s-300); }
   .strands svg { display: block; width: 100%; height: auto; }
-  .strands .scalp { fill: #e3ecf7; }
-  .strand { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; transform-box: view-box; }
+  .strands svg { border-radius: 12px; }
+  .strands .skin { fill: #efdccb; }
+  .strands .follicles { fill: #c9a58c; opacity: 0.7; }
+  .strand { fill: none; stroke: #2b211d; stroke-width: 2.2; stroke-linecap: round; transform-box: view-box; }
+  .strand.warm { stroke: #5a4335; }
+  .sway { transform-box: view-box; }
+  .readout .replay { margin-left: auto; }
+  .illus { margin-top: var(--s-100); color: var(--muted); }
   .months { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-50); padding: var(--s-50); margin-top: var(--s-200); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
   .months button { padding: var(--s-75) 0; border: 0; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
   .months button:hover { background: var(--tint); color: var(--navy); }
@@ -105,7 +111,8 @@
   /* Motion: weighted curve, transform and opacity only */
   @media (prefers-reduced-motion: no-preference) {
     .months button { transition: background-color 300ms var(--curve), color 300ms var(--curve); }
-    .strand { transition: transform 500ms var(--curve), opacity 500ms var(--curve); }
+    .strand { transition: transform 900ms var(--curve), opacity 600ms var(--curve); }
+    .strands.live .sway { animation: sway 5s var(--curve) infinite alternate; }
     .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--curve), transform 700ms var(--curve); }
     .js .reveal.in { opacity: 1; transform: none; }
     .js .bar span { transform: scaleX(0); transition: transform 800ms var(--curve) 200ms; }
@@ -129,15 +136,22 @@
     .compare, .measure, .benefits li, .steps li { padding: var(--s-300); }
     .final .box { padding: var(--s-600) var(--s-300); }
   }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero { padding-top: 112px; padding-bottom: var(--s-600); }
+    .hero-grid { grid-template-columns: 1fr 1fr; gap: var(--s-400); }
+    .hero .lead { margin-top: var(--s-200); }
+    .hero-cta { margin-top: var(--s-300); }
+  }
+  @keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 </style>
 </head>
 <body>
 <a class="skip button-sm" href="#main">Skip to content</a>
 
 <header class="nav" aria-label="Main">
-  <a class="brand title-3" href="index.html" aria-current="page">
+  <a class="brand title-3" href="index.html" aria-label="Routine Planner home" aria-current="page">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#143461"/><path d="M9 24c1-7 3-12 7-15M16 24c0-6 1-10 3-13M22 24c0-5-1-8-2-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    Routine Planner
+    <span class="brand-name">Routine Planner</span>
   </a>
   <ul class="nav-links title-4">
     <li><a href="#problem">Problem</a></li>
@@ -170,7 +184,7 @@
       </div>
 
       <figure class="strands" aria-labelledby="strandCaption">
-        <svg id="strandSvg" viewBox="0 0 560 300" role="img" aria-label="Hair strands on a scalp, growing denser month by month over a six month course"></svg>
+        <svg id="strandSvg" viewBox="0 0 560 300" role="img" aria-label="Illustration of a scalp close up: hair strands grow denser, longer and thicker month by month over a six month course"></svg>
         <div class="months" role="group" aria-label="Show month">
           <button type="button" class="title-4" data-m="1" aria-pressed="false">M1</button>
           <button type="button" class="title-4" data-m="2" aria-pressed="false">M2</button>
@@ -179,9 +193,15 @@
           <button type="button" class="title-4 results" data-m="5" aria-pressed="false">M5</button>
           <button type="button" class="title-4" data-m="6" aria-pressed="true">M6</button>
         </div>
-        <figcaption class="readout" id="strandCaption">
-          <span class="body-6" id="strandNote">Month 6: a full course of the core treatment</span>
-          <span class="caption-2 num">Core spent <strong id="strandSpent">₹4,194</strong></span>
+        <figcaption id="strandCaption">
+          <div class="readout">
+            <span class="body-6" id="strandNote">Month 6: a full course of the core treatment</span>
+            <span class="caption-2 num" style="white-space:nowrap">Core spent <strong id="strandSpent">₹4,194</strong></span>
+          </div>
+          <div class="readout">
+            <span class="caption-5 illus">Illustration only. Results vary from person to person.</span>
+            <button type="button" class="btn ghost button-sm replay" id="strandReplay" hidden>Play again</button>
+          </div>
         </figcaption>
       </figure>
     </div>
