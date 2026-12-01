@@ -715,6 +715,8 @@ function countCovered(sim, upTo) {
 
     /* ---------- Wire up ---------- */
     function init() {
+      // app.js is also loaded by the landing page for its numbers; the planner UI only runs on planner.html.
+      if (!$('stageCards')) return;
       var warn = $('loadWarning');
       if (warn) warn.hidden = true;
       var priceLine = 'Prices as listed on ' + DATA.priceSource + ' on ' + DATA.priceCheckedOn + '; they may have changed.';
