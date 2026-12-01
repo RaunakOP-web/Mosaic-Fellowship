@@ -29,6 +29,7 @@ It is a budgeting aid, not medical advice. Prescription treatment is shown as "D
 
 | File | What it does |
 |---|---|
+| `site.css` | Shared design system for every page: colour, spacing and radius tokens, named text styles, buttons, floating nav, footer, motion curve |
 | `index.html` | Landing page: the problem, how the planner works, the case for the brand, FAQ |
 | `landing.js` | Landing page behaviour: the hair strand visual, scroll reveals, tagline, mobile menu. Reads its numbers from `app.js` |
 | `planner.html` | The planner itself: markup and CSS (including the print stylesheet) |
@@ -60,7 +61,7 @@ node test.js
 ## Deploy free on GitHub Pages
 
 1. Create a new public repository on GitHub (for example `routine-planner`).
-2. Upload all the files in this folder (`index.html`, `landing.js`, `planner.html`, `app.js`, `404.html`, `test.js`, `README.md`, `.nojekyll`) to the repository root, and commit to the `main` branch.
+2. Upload all the files in this folder (`index.html`, `site.css`, `landing.js`, `planner.html`, `app.js`, `404.html`, `test.js`, `README.md`, `.nojekyll`) to the repository root, and commit to the `main` branch.
 3. Go to **Settings > Pages**, set Source to **Deploy from a branch**, choose **main** and **/ (root)**, then Save.
 4. Wait about a minute for the first deployment to finish.
 5. Open the URL shown on the Pages screen: `https://<your-username>.github.io/<repo-name>/`.

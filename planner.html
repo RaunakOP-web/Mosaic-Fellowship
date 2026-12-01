@@ -3,340 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#143461">
-<title>Routine Planner: hair-care budget concept</title>
-<link rel="icon" href="data:,">
-<meta name="description" content="Plan the true cost of a hair-care course and the cheapest routine that keeps the core treatment going. Independent student concept.">
+<meta name="theme-color" content="#ffffff">
+<title>Planner: Routine Planner</title>
+<meta name="description" content="Pick your hair loss stage and monthly budget to see the full cost of the course and the cheapest routine that keeps the core treatment going.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143461'/%3E%3Cpath d='M9 24c1-7 3-12 7-15M16 24c0-6 1-10 3-13M22 24c0-5-1-8-2-11' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
 <style>
-  /* Palette from the brand's public site: steel navy, pale blue, green. */
+  /* Planner only. Tokens, text styles, buttons, nav and footer live in site.css. */
   :root {
-    --navy: #143461;
-    --navy-2: #225396;
     --navy-3: #3f6fb2;
-    --tint: #f2f7fc;
     --tint-2: #e7eff9;
-    --line: #d0def1;
     --line-soft: #e4ecf6;
-    --text: #1b2433;
-    --muted: #556070;
-    --bg: #ffffff;
-    --ok: #009853;
     --ok-soft: #dff5ea;
     --ok-ink: #00663a;
-    --warn: #e39b2d;
-    --warn-soft: #fdf1de;
     --warn-ink: #8a5300;
-    --focus: #273be2;
-    --r-s: 8px;
-    --r-m: 12px;
-    --r-l: 16px;
-    --shadow-1: 0 1px 2px rgb(20 52 97 / .06), 0 2px 6px rgb(20 52 97 / .06);
-    --shadow-2: 0 2px 4px rgb(20 52 97 / .06), 0 10px 24px rgb(20 52 97 / .10);
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    /* Type scale: 7 sizes, 3 weights (400 / 600 / 700). */
-    --t-2xs: .75rem;
-    --t-xs: .8125rem;
-    --t-sm: .875rem;
-    --t-base: 1rem;
-    --t-lg: 1.125rem;
-    --t-xl: 1.375rem;
-    --t-h1: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);
-    --t-num: clamp(2.5rem, 2.05rem + 1.9vw, 3.25rem);
-    --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --shadow-1: 0 1px 2px rgb(20 52 97 / 0.06), 0 2px 8px rgb(20 52 97 / 0.06);
+    --shadow-2: 0 2px 4px rgb(20 52 97 / 0.06), 0 12px 24px rgb(20 52 97 / 0.10);
   }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-color: #b9c9df var(--tint); accent-color: var(--navy); }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font); caret-color: var(--navy); }
-  ::selection { background: #c9dcf6; color: var(--navy); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-  h1:focus { outline: none; }
-  h1 { font-size: var(--t-h1); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
-  h2 { font-size: var(--t-xl); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 48px 0 8px; }
-  p { margin: 0 0 12px; }
-  .lead { color: var(--muted); font-size: var(--t-lg); line-height: 1.5; max-width: 60ch; }
-  .small { font-size: var(--t-sm); color: var(--muted); }
-  .muted { color: var(--muted); }
-  .num { font-variant-numeric: tabular-nums; }
-
-  /* Header with step names */
-  header.top { background: var(--navy); color: #fff; }
-  header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
-  .appname { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; color: #fff; text-decoration: none; }
-  .appname:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .progress { flex: 1; min-width: 220px; }
-  .steps { list-style: none; margin: 0 0 8px; padding: 0; display: flex; gap: 20px; font-size: var(--t-xs); color: rgba(255,255,255,.62); }
-  .steps li.current { color: #fff; font-weight: 600; }
-  .steps li.done { color: rgba(255,255,255,.85); }
-  .progress-track { height: 4px; background: rgba(255,255,255,.2); border-radius: 2px; overflow: hidden; }
-  #progressFill { display: block; height: 100%; width: 33%; background: #fff; border-radius: 2px; }
-
-  main.wrap { padding-top: 40px; padding-bottom: 56px; }
+  body { caret-color: var(--navy); }
+  .app { max-width: 880px; }
+  main.app { padding-top: 128px; padding-bottom: var(--s-800); }
   .step[hidden] { display: none; }
-
-  /* Stage cards */
+  h1:focus { outline: none; }
+  .step > h1 { max-width: 680px; }
+  .step > .lead { max-width: 680px; margin-top: var(--s-200); }
+  .step h2 { margin: var(--s-700) 0 var(--s-200); }
+  .small { font-size: 14px; line-height: 20px; color: var(--muted); }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .cards { display: grid; gap: 16px; margin: 28px 0 16px; }
+  legend { padding: 0; }
+
+  /* Floating nav with step progress */
+  .planner-nav { width: min(720px, calc(100% - var(--s-400))); }
+  .progress { flex: 1; min-width: 0; }
+  .steps { list-style: none; margin: 0 0 var(--s-75); padding: 0; display: flex; gap: var(--s-300); color: var(--muted); }
+  .steps li.done { color: var(--ink); }
+  .steps li.current { color: var(--navy); font-weight: 600; }
+  .progress-track { height: 4px; background: var(--tint-2); border-radius: 9999px; overflow: hidden; }
+  #progressFill { display: block; height: 100%; width: 33%; background: var(--navy); border-radius: 9999px; }
+
+  /* Button rows */
+  .actions-row { display: flex; flex-wrap: wrap; gap: var(--s-100); margin-top: var(--s-400); }
+  .btn:disabled, .btn:disabled:hover { background: #e9edf2; border-color: #e9edf2; color: #7b8697; cursor: not-allowed; transform: none; }
+  .linkbtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--navy-2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  /* Step 1: stage cards */
+  .cards { display: grid; gap: var(--s-200); margin: var(--s-400) 0 var(--s-200); }
   .card { position: relative; display: block; cursor: pointer; }
   .card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
-  .card-body {
-    position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%;
-    padding: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-l);
-  }
+  .card-body { position: relative; display: flex; flex-direction: column; gap: var(--s-75); height: 100%; padding: var(--s-300); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
   .card:hover .card-body { border-color: var(--navy-3); box-shadow: var(--shadow-2); transform: translateY(-2px); }
   .card input:checked + .card-body { border-color: var(--navy); background: var(--tint); box-shadow: inset 0 0 0 1px var(--navy), var(--shadow-1); }
   .card input:focus-visible + .card-body { outline: 3px solid var(--focus); outline-offset: 2px; }
   .card-head { display: flex; align-items: center; justify-content: space-between; }
-  .card-title { font-size: var(--t-sm); font-weight: 600; color: var(--navy); }
-  .card-text { font-size: var(--t-base); font-weight: 600; line-height: 1.45; }
-  .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #9aabc2; display: grid; place-items: center; background: #fff; }
-  .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); transform: scale(0); }
+  .card-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--navy); }
+  .card-text { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .radio { width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #9aabc2; display: grid; place-items: center; background: #fff; }
+  .radio::after { content: ""; width: 12px; height: 12px; border-radius: 9999px; background: var(--navy); transform: scale(0); }
   .card input:checked + .card-body .radio { border-color: var(--navy); }
   .card input:checked + .card-body .radio::after { transform: scale(1); }
-  .card-course { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-  .ticks { display: flex; gap: 4px; }
-  .ticks i { width: 18px; height: 6px; border-radius: 3px; background: var(--line); }
+  .card-course { margin-top: auto; padding-top: var(--s-75); display: flex; flex-direction: column; gap: var(--s-75); }
+  .ticks { display: flex; gap: var(--s-50); }
+  .ticks i { width: 16px; height: 4px; border-radius: 9999px; background: var(--line); }
   .card input:checked + .card-body .ticks i { background: var(--navy-2); }
-  .card-meta { font-size: var(--t-xs); color: var(--muted); }
+  .card-meta { font-size: 12px; line-height: 16px; color: var(--muted); }
 
-  /* Buttons */
-  .nav, .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn {
-    font: inherit; font-weight: 600; min-height: 48px; padding: 0 24px; border-radius: var(--r-s);
-    border: 1px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer;
-  }
-  .btn:hover { background: var(--tint); }
-  .btn:active { transform: scale(0.97); }
-  .btn.primary { background: var(--navy); color: #fff; box-shadow: var(--shadow-1); }
-  .btn.primary:hover { background: var(--navy-2); border-color: var(--navy-2); }
-  .btn:disabled, .btn:disabled:hover { background: #e9edf2; border-color: #e9edf2; color: #7b8697; box-shadow: none; cursor: not-allowed; transform: none; }
-  .linkbtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--navy-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
-
-  /* Budget */
-  .budget-box { background: var(--tint); border-radius: var(--r-l); padding: 28px; margin: 28px 0 32px; }
-  .budget-box label { display: block; color: var(--muted); font-size: var(--t-sm); font-weight: 600; }
-  .big { display: block; font-size: var(--t-num); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; margin: 4px 0 20px; color: var(--navy); font-variant-numeric: tabular-nums; }
-  input[type="range"] {
-    --pct: 15%;
-    -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--navy) var(--pct), #c9d8ec var(--pct)); }
-  input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: #c9d8ec; }
-  input[type="range"]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--navy); }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 2px 6px rgb(20 52 97 / .25); }
-  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 2px 6px rgb(20 52 97 / .25); }
-  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
+  /* Step 2: budget */
+  .budget-box { background: var(--tint); border: 1px solid var(--line); border-radius: 24px; padding: var(--s-400); margin: var(--s-400) 0; }
+  .budget-box label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
+  .big { display: block; margin: var(--s-75) 0 var(--s-300); font-size: 60px; line-height: 60px; font-weight: 600; letter-spacing: -0.025em; color: var(--navy); font-variant-numeric: tabular-nums; }
+  input[type="range"] { --pct: 15%; -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 0; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 9999px; background: linear-gradient(to right, var(--navy) var(--pct), #c9d8ec var(--pct)); }
+  input[type="range"]::-moz-range-track { height: 8px; border-radius: 9999px; background: #c9d8ec; }
+  input[type="range"]::-moz-range-progress { height: 8px; border-radius: 9999px; background: var(--navy); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 9999px; background: #fff; border: 3px solid var(--navy); box-shadow: 0 2px 8px rgb(20 52 97 / 0.25); }
+  input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 9999px; background: #fff; border: 3px solid var(--navy); box-shadow: 0 2px 8px rgb(20 52 97 / 0.25); }
   input[type="range"]:focus-visible { outline: none; }
   input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--focus); outline-offset: 2px; }
   input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .range-ends { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--muted); margin-top: 2px; }
-
-  .preview { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
-  .pv-row { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 12px; font-size: var(--t-sm); }
+  .range-ends { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .preview { margin-top: var(--s-300); padding-top: var(--s-300); border-top: 1px solid var(--line); display: grid; gap: var(--s-100); }
+  .pv-row { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: var(--s-100); font-size: 14px; line-height: 20px; }
   .pv-name { font-weight: 600; color: var(--navy); }
-  .pv-cells { display: flex; gap: 4px; }
-  .pv-cells i { flex: 1; max-width: 56px; height: 12px; border-radius: 3px; background: var(--warn-soft); box-shadow: inset 0 0 0 1px var(--warn); }
+  .pv-cells { display: flex; gap: var(--s-50); }
+  .pv-cells i { flex: 1; max-width: 56px; height: 12px; border-radius: 4px; background: var(--warn-soft); box-shadow: inset 0 0 0 1px var(--warn); }
   .pv-cells i.covered { background: var(--ok); box-shadow: none; }
   .pv-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  .owned legend { padding: 0; font-weight: 600; margin-bottom: 12px; font-size: var(--t-base); }
-  #ownedList { display: grid; gap: 8px; }
-  .check { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-m); cursor: pointer; }
+  .owned legend { font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: var(--s-100); }
+  #ownedList { display: grid; gap: var(--s-75); }
+  .check { display: flex; align-items: center; gap: var(--s-100); min-height: 48px; padding: var(--s-100) var(--s-200); background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
   .check:hover { background: var(--tint); }
   .check:has(input:checked) { border-color: var(--navy); background: var(--tint); }
   .check input { width: 20px; height: 20px; flex: none; margin: 0; }
   .check-name { flex: 1; }
-  .check-price { color: var(--muted); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
-  .check-price small { font-size: var(--t-2xs); }
+  .check-price { font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  /* Plan headline */
-  .headline { background: var(--navy); color: #fff; border-radius: var(--r-l); padding: 28px; margin: 28px 0 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px 32px; align-items: end; box-shadow: var(--shadow-2); }
-  .headline .label { color: #c5d6ee; font-size: var(--t-sm); margin: 0; }
-  .headline .total { font-size: var(--t-num); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; margin: 8px 0; font-variant-numeric: tabular-nums; }
-  .headline .avg { margin: 0; color: #dbe6f5; }
-  .headline .compare { margin: 0; text-align: right; color: #c5d6ee; font-size: var(--t-sm); }
-  .headline .compare strong { display: block; color: #fff; font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.015em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  /* Step 3: plan headline */
+  .headline { display: grid; grid-template-columns: 1fr auto; gap: var(--s-200) var(--s-400); align-items: end; margin: var(--s-400) 0 var(--s-200); padding: var(--s-400); background: var(--navy); color: #fff; border-radius: 24px; box-shadow: var(--shadow-2); }
+  .headline .label { font-size: 14px; line-height: 20px; color: #c5d6ee; }
+  .headline .total { margin: var(--s-75) 0; font-size: 60px; line-height: 60px; font-weight: 600; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .headline .avg { color: #dbe6f5; }
+  .headline .compare { text-align: right; font-size: 14px; line-height: 20px; color: #c5d6ee; }
+  .headline .compare strong { display: block; margin-top: var(--s-50); font-size: 24px; line-height: 32px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
 
-  /* Routine switch with a sliding thumb */
-  .segmented { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--tint-2); border-radius: var(--r-m); padding: 4px; margin: 16px 0; }
-  .segmented::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: #fff; border-radius: var(--r-s); box-shadow: var(--shadow-1); }
+  /* Routine switch: 16px outer radius, 4px gap, so 12px inside */
+  .segmented { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: var(--s-200) 0; padding: var(--s-50); background: var(--tint-2); border-radius: 16px; }
+  .segmented::before { content: ""; position: absolute; top: var(--s-50); bottom: var(--s-50); left: var(--s-50); width: calc(50% - var(--s-50)); background: #fff; border-radius: 12px; box-shadow: var(--shadow-1); }
   .segmented[data-mode="minimum"]::before { transform: translateX(100%); }
   .segmented label { position: relative; }
   .segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; }
-  .segmented span { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 12px; border-radius: var(--r-s); font-weight: 600; color: var(--muted); }
+  .segmented span { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: var(--s-75) var(--s-100); border-radius: 12px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--muted); }
   .segmented input:checked + span { color: var(--navy); }
   .segmented input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-  .msg { display: flex; gap: 12px; border-radius: var(--r-m); padding: 16px 20px; margin: 16px 0; border: 1px solid var(--line); background: #fff; }
+  .msg { display: flex; gap: var(--s-100); margin: var(--s-200) 0; padding: var(--s-200) var(--s-300); background: #fff; border: 1px solid var(--line); border-radius: 16px; }
   .msg-body { min-width: 0; }
-  .msg-icon { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .msg p { margin: 0 0 var(--s-75); }
+  .msg p:last-child { margin-bottom: 0; }
+  .msg-icon { flex: none; width: 24px; height: 24px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .msg.ok { background: var(--ok-soft); border-color: #b4e3cb; }
   .msg.ok .msg-icon { stroke: var(--ok-ink); }
   .msg.warn { background: var(--warn-soft); border-color: #f1d3a3; }
   .msg.warn .msg-icon { stroke: var(--warn-ink); }
-  .msg p { margin: 0 0 8px; }
-  .msg p:last-child { margin-bottom: 0; }
-  .msg .small { font-size: inherit; }
-  td { font-size: var(--t-base); }
-  td[data-label="Why"] { color: var(--muted); }
 
-  /* Timeline: the course, month by month */
-  .course { background: var(--tint); border-radius: var(--r-l); padding: 24px 24px 20px; margin-top: 12px; }
-  .timeline { display: grid; grid-template-columns: repeat(var(--months, 5), minmax(0, 1fr)); grid-template-rows: auto auto; gap: 10px; }
-  .marker { grid-row: 1; align-self: end; text-align: center; font-size: var(--t-xs); font-weight: 600; color: var(--navy-2); border-bottom: 2px solid var(--navy-2); padding: 0 4px 6px; line-height: 1.3; }
-  .month {
-    grid-row: 2; font: inherit; color: var(--text); background: #fff; border: 1px solid var(--line);
-    border-radius: var(--r-m); padding: 10px 4px 8px; min-height: 148px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
-  }
-  .month .bar { display: flex; flex-direction: column-reverse; gap: 3px; width: 56%; max-width: 40px; height: 72px; margin-bottom: 6px; }
+  /* Timeline */
+  .course { padding: var(--s-300); background: var(--tint); border: 1px solid var(--line); border-radius: 24px; }
+  .timeline { display: grid; grid-template-columns: repeat(var(--months, 5), minmax(0, 1fr)); grid-template-rows: auto auto; gap: var(--s-100); }
+  .marker { grid-row: 1; align-self: end; padding: 0 var(--s-50) var(--s-75); text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--navy-2); border-bottom: 2px solid var(--navy-2); }
+  .month { grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--s-25); min-height: 136px; padding: var(--s-100) var(--s-50) var(--s-75); font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+  .month .bar { display: flex; flex-direction: column-reverse; gap: var(--s-50); width: 56%; max-width: 40px; height: 72px; margin-bottom: var(--s-75); }
   .month .seg { flex: 1; border-radius: 4px; transform-origin: bottom; }
   .month .seg.ok { background: var(--ok); }
   .month .seg.gap { background: var(--warn-soft); box-shadow: inset 0 0 0 1.5px var(--warn); }
-  .month .mlabel { font-weight: 600; font-size: var(--t-base); line-height: 1.3; }
-  .month .mspend { font-size: var(--t-xs); color: var(--muted); }
+  .month .mlabel { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .month .mspend { font-size: 12px; line-height: 16px; color: var(--muted); }
   .month:hover { border-color: var(--navy-3); }
   .month[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy), var(--shadow-1); }
-  .stop { margin: 16px 0 0; padding: 16px 20px; border-radius: var(--r-m); background: #fff; border: 1px solid var(--line); }
+  .stop { margin-top: var(--s-200); padding: var(--s-200) var(--s-300); background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 
   /* Product table */
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--line-soft); }
+  th, td { padding: var(--s-200) var(--s-100); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
   th:first-child, td:first-child { padding-left: 0; }
-  th { font-size: var(--t-xs); font-weight: 600; color: var(--muted); border-bottom-color: var(--line); }
+  th { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); border-bottom-color: var(--line); }
+  td[data-label="Why"] { color: var(--muted); }
   .pname { display: block; font-weight: 600; }
-  .sub { display: block; margin-top: 2px; font-size: var(--t-xs); line-height: 1.45; color: var(--muted); }
+  .sub { display: block; margin-top: var(--s-25); font-size: 12px; line-height: 16px; color: var(--muted); }
   .sub s { color: #8590a0; }
-  .doctor { color: var(--muted); font-style: italic; }
-  .tag { display: inline-block; font-size: var(--t-2xs); font-weight: 600; line-height: 1.4; letter-spacing: .04em; padding: 2px 8px; border-radius: 6px; }
+  .doctor { color: var(--muted); }
+  .tag { display: inline-block; padding: var(--s-25) var(--s-75); border-radius: 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; }
   .tag-core { background: var(--navy); color: #fff; }
   .tag-supporting { background: var(--line); color: var(--navy); }
   .tag-optional { background: #eceff3; color: #3c4450; }
 
-  .note { margin-top: 40px; padding: 18px 20px; border-radius: var(--r-m); background: var(--tint); font-size: var(--t-base); }
+  .note { margin-top: var(--s-500); padding: var(--s-300); background: var(--tint); border: 1px solid var(--line); border-radius: 16px; font-weight: 600; }
 
-  details.about { margin-top: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  details.about summary { cursor: pointer; padding: 18px 0; font-size: var(--t-lg); font-weight: 700; min-height: 48px; list-style-position: inside; }
-  details.about .inner { padding: 0 0 12px; display: grid; gap: 4px 32px; }
-  details.about h3 { font-size: var(--t-base); font-weight: 600; margin: 12px 0 2px; color: var(--navy); }
-  details.about p { max-width: 65ch; }
+  /* About, styled like the landing FAQ */
+  details.about { margin-top: var(--s-600); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  details.about summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s-200); padding: var(--s-300) 0; cursor: pointer; list-style: none; font-size: 18px; line-height: 28px; font-weight: 500; }
+  details.about summary::-webkit-details-marker { display: none; }
+  details.about summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: translateY(-3px) rotate(45deg); }
+  details.about[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  details.about .inner { display: grid; gap: var(--s-300) var(--s-400); padding-bottom: var(--s-300); }
+  details.about h3 { margin-bottom: var(--s-50); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--navy); }
+  details.about p { color: var(--muted); }
 
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 12px 20px; border-radius: var(--r-s); font-size: var(--t-sm); font-weight: 600; z-index: 10; box-shadow: var(--shadow-2); }
-  .toast[hidden] { display: none; }
+  .toast { position: fixed; left: 50%; bottom: var(--s-300); transform: translateX(-50%); z-index: 30; padding: var(--s-100) var(--s-300); background: var(--navy); color: #fff; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 600; box-shadow: var(--shadow-2); }
 
-  footer { background: var(--tint); padding: 28px 0 36px; color: var(--muted); font-size: var(--t-sm); text-align: center; }
-
-  /* ---------- Motion ----------
-     Focal moment: the course plays out month by month when the plan appears
-     or the routine changes. Everything else is feedback. Defaults are visible;
-     the animation only adds the arrival. */
+  /* Motion: one curve; transform and opacity for movement */
   @media (prefers-reduced-motion: no-preference) {
-    #progressFill { transition: width .45s var(--ease-out); }
-    .btn { transition: background-color .15s ease-out, border-color .15s ease-out, transform .12s ease-out; }
-    .card-body { transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .15s ease-out, background-color .15s ease-out; }
-    .radio::after { transition: transform .3s var(--ease-out); }
-    .ticks i { transition: background-color .2s ease-out; }
-    .check, .month, .month .bar { transition: background-color .15s ease-out, border-color .15s ease-out, box-shadow .2s ease-out; }
-    .segmented::before { transition: transform .35s var(--ease-out); }
-    .segmented span { transition: color .2s ease-out; }
-    .pv-cells i { transition: background-color .2s ease-out, box-shadow .2s ease-out; }
-
-    .timeline.play .seg { animation: fill-up .5s var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms + var(--j) * 45ms); }
-    .timeline.play .mspend { animation: fade-in .3s ease-out backwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
-    .timeline.play .marker { animation: marker-in .5s var(--ease-out) backwards; animation-delay: var(--marker-delay, 700ms); }
-    .stop:not([hidden]) { animation: fade-in .2s ease-out; }
-    .toast.show { animation: toast-in .35s var(--ease-out); }
-
-    ::view-transition-old(root) { animation: vt-out .18s ease-in both; }
-    ::view-transition-new(root) { animation: vt-in .38s var(--ease-out) both; }
+    #progressFill { transition: width 500ms var(--curve); }
+    .card-body { transition: transform 300ms var(--curve), box-shadow 300ms var(--curve), border-color 300ms var(--curve), background-color 300ms var(--curve); }
+    .radio::after { transition: transform 300ms var(--curve); }
+    .ticks i, .check, .month, .pv-cells i, .segmented span { transition: background-color 300ms var(--curve), border-color 300ms var(--curve), box-shadow 300ms var(--curve), color 300ms var(--curve); }
+    .segmented::before { transition: transform 500ms var(--curve); }
+    .timeline.play .seg { animation: fill-up 500ms var(--curve) backwards; animation-delay: calc(var(--i) * 90ms + var(--j) * 45ms); }
+    .timeline.play .mspend { animation: fade-in 300ms var(--curve) backwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
+    .timeline.play .marker { animation: marker-in 500ms var(--curve) backwards; animation-delay: var(--marker-delay, 700ms); }
+    .stop:not([hidden]) { animation: fade-in 300ms var(--curve); }
+    .toast.show { animation: toast-in 500ms var(--curve); }
+    ::view-transition-old(root) { animation: vt-out 300ms var(--curve) both; }
+    ::view-transition-new(root) { animation: vt-in 500ms var(--curve) both; }
     [data-dir="back"]::view-transition-new(root) { animation-name: vt-in-back; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    /* No travel; state colours still change, quickly. */
-    .check, .month, .pv-cells i, .segmented span { transition: background-color .12s linear, color .12s linear; }
-  }
-  @keyframes fill-up { from { transform: scaleY(0); opacity: .3; } }
+  @keyframes fill-up { from { transform: scaleY(0); opacity: 0.3; } }
   @keyframes fade-in { from { opacity: 0; } }
-  @keyframes marker-in { from { opacity: 0; clip-path: inset(0 50% 0 50%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+  @keyframes marker-in { from { opacity: 0; transform: scaleX(0.4); } }
   @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
   @keyframes vt-out { to { opacity: 0; transform: translateX(-12px); } }
   @keyframes vt-in { from { opacity: 0; transform: translateX(24px); } }
   @keyframes vt-in-back { from { opacity: 0; transform: translateX(-24px); } }
 
-  /* ---------- Layout by width ---------- */
+  /* Layout by width */
   @media (min-width: 720px) {
     .cards { grid-template-columns: repeat(3, 1fr); }
     details.about .inner { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 760px) {
+    .planner-nav { width: auto; gap: var(--s-200); }
+    .steps { gap: var(--s-200); }
+  }
   @media (max-width: 640px) {
-    header .wrap { gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
-    .steps { gap: 14px; }
-    main.wrap { padding-top: 28px; }
-    .budget-box, .course { padding: 20px 16px; }
-    .headline { grid-template-columns: 1fr; padding: 24px 20px; }
+    main.app { padding-top: 112px; }
+    .budget-box, .course, .headline { padding: var(--s-300) var(--s-200); }
+    .big, .headline .total { font-size: 48px; line-height: 48px; }
+    .headline { grid-template-columns: 1fr; }
     .headline .compare { text-align: left; }
     .pv-row { grid-template-columns: 1fr auto; }
     .pv-cells { grid-column: 1 / -1; grid-row: 2; }
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     table, tbody, tr, td { display: block; width: 100%; }
-    tr { border: 1px solid var(--line); border-radius: var(--r-m); margin-bottom: 12px; padding: 10px 0; }
-    td, td:first-child { border: 0; padding: 4px 16px; }
-    td::before { content: attr(data-label); display: block; font-size: var(--t-2xs); font-weight: 600; color: var(--muted); }
+    tr { margin-bottom: var(--s-100); padding: var(--s-100) 0; border: 1px solid var(--line); border-radius: 16px; }
+    td, td:first-child { padding: var(--s-50) var(--s-200); border: 0; }
+    td::before { content: attr(data-label); display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); }
     td[data-label="Product"]::before { display: none; }
-    .timeline { gap: 6px; }
-    .month { min-height: 132px; padding: 8px 2px; border-radius: var(--r-s); }
-    .month .bar { width: 64%; height: 52px; }
-    .month .mspend, .marker { font-size: var(--t-2xs); }
-    .month .mlabel { font-size: var(--t-sm); }
+    .timeline { gap: var(--s-50); }
+    .month { min-height: 120px; padding: var(--s-75) var(--s-25); border-radius: 8px; }
+    .month .bar { width: 64%; height: 56px; }
+    .month .mlabel { font-size: 14px; line-height: 20px; }
+    .marker { font-size: 12px; }
   }
 
-  /* ---------- Print / save as PDF ---------- */
+  /* Print / save as PDF */
   @media print {
     body { font-size: 11pt; }
-    header.top, .nav, .actions, .segmented, details.about, .toast, #timelineNote, #loadWarning { display: none !important; }
+    .nav, .actions-row, .actions, .segmented, details.about, .toast, #timelineNote, #loadWarning, .skip { display: none !important; }
     #step1, #step2 { display: none !important; }
-    main.wrap { padding: 0; }
+    main.app { padding: 0; }
+    .grad { color: #000; background: none; }
     .headline { background: #fff; color: #000; border: 1px solid #999; box-shadow: none; }
     .headline .label, .headline .avg, .headline .compare, .headline .compare strong { color: #222; }
-    .course { background: none; padding: 0; }
+    .course { background: none; padding: 0; border: 0; }
     .tag, .month .seg, .marker, .msg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .month { min-height: 110px; }
-    footer { background: none; }
     .msg, .headline, table, .course { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="appname" href="index.html">Routine Planner</a>
-    <div class="progress" id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-describedby="progressLabel">
-      <ol class="steps" aria-hidden="true"><li class="current">Stage</li><li>Budget</li><li>Plan</li></ol>
-      <div class="progress-track"><span id="progressFill"></span></div>
-      <span class="sr-only" id="progressLabel">Step 1 of 3</span>
-    </div>
+<a class="skip button-sm" href="#main">Skip to content</a>
+
+<header class="nav planner-nav" aria-label="Main">
+  <a class="brand title-3" href="index.html">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#143461"/><path d="M9 24c1-7 3-12 7-15M16 24c0-6 1-10 3-13M22 24c0-5-1-8-2-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    Routine Planner
+  </a>
+  <div class="progress" id="progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-describedby="progressLabel">
+    <ol class="steps caption-1" aria-hidden="true"><li class="current">Stage</li><li>Budget</li><li>Plan</li></ol>
+    <div class="progress-track"><span id="progressFill"></span></div>
+    <span class="sr-only" id="progressLabel">Step 1 of 3</span>
   </div>
+  <a class="btn ghost button-sm" href="index.html">Overview</a>
 </header>
 
-<main class="wrap">
+<main class="wrap app" id="main">
   <!-- STEP 1: STAGE -->
   <section class="step" id="step1" aria-labelledby="h1-step1">
-    <h1 id="h1-step1" tabindex="-1">Which stage sounds most like you?</h1>
+    <h1 class="heading-3 grad" id="h1-step1" tabindex="-1">Which stage sounds most like you?</h1>
     <p class="lead">Treatment usually takes 4 to 5 months to show results. Your stage sets how long the course runs.</p>
-    <p class="msg warn" id="loadWarning"><strong>The app didn't load.</strong> app.js must be in the same folder as this page. Open planner.html by double-clicking it in File Explorer (not from a preview or an email attachment), or use the hosted link.</p>
+    <p class="msg warn" id="loadWarning"><strong>The app didn't load.</strong> app.js must be in the same folder as this page. Open planner.html by double clicking it in File Explorer (not from a preview or an email attachment), or use the hosted link.</p>
     <fieldset class="cards" id="stageCards"></fieldset>
     <p class="small">Not sure of your stage? Check with a doctor.</p>
-    <div class="nav">
-      <button type="button" class="btn primary" id="toStep2" disabled>Next: your budget</button>
+    <div class="actions-row">
+      <button type="button" class="btn lg button-md" id="toStep2" disabled>Next: your budget</button>
     </div>
   </section>
 
   <!-- STEP 2: BUDGET -->
   <section class="step" id="step2" aria-labelledby="h1-step2" hidden>
-    <h1 id="h1-step2" tabindex="-1">What can you comfortably spend each month?</h1>
+    <h1 class="heading-3 grad" id="h1-step2" tabindex="-1">What can you comfortably spend each month?</h1>
     <div class="budget-box">
       <label for="budget">Monthly budget</label>
       <output id="budgetOut" class="big" for="budget" aria-live="polite">&#8377;1,000</output>
@@ -346,24 +280,24 @@
     </div>
     <fieldset class="owned">
       <legend>I already own (one unopened pack):</legend>
-      <div id="ownedList"></div>
+      <div id="ownedList" class="body-3"></div>
     </fieldset>
-    <div class="nav">
-      <button type="button" class="btn" id="back1">Back</button>
-      <button type="button" class="btn primary" id="toStep3">See my plan</button>
+    <div class="actions-row">
+      <button type="button" class="btn lg ghost button-md" id="back1">Back</button>
+      <button type="button" class="btn lg button-md" id="toStep3">See my plan</button>
     </div>
   </section>
 
   <!-- STEP 3: PLAN -->
   <section class="step" id="step3" aria-labelledby="h1-step3" hidden>
-    <h1 id="h1-step3" tabindex="-1">Your plan</h1>
+    <h1 class="heading-3 grad" id="h1-step3" tabindex="-1">Your plan</h1>
     <p class="lead" id="planContext"></p>
 
     <div class="headline">
       <div>
-        <p class="label"><span id="headMode">Full routine</span>, total for the <span id="headMonths">5</span>-month course</p>
+        <p class="label"><span id="headMode">Full routine</span>, total for the <span id="headMonths">5</span> month course</p>
         <p class="total" id="headTotal">&#8377;0</p>
-        <p class="avg">About <strong id="headAvg">&#8377;0</strong> per month</p>
+        <p class="avg body-3">About <strong id="headAvg">&#8377;0</strong> per month</p>
       </div>
       <p class="compare">Your budget over the course<strong id="headBudget">&#8377;0</strong></p>
     </div>
@@ -373,18 +307,18 @@
       <label><input type="radio" name="mode" value="minimum" id="modeMin"><span>Minimum effective routine</span></label>
     </div>
 
-    <div id="budgetMsg" class="msg" role="status" aria-live="polite"></div>
+    <div id="budgetMsg" class="msg body-3" role="status" aria-live="polite"></div>
 
-    <h2>Month by month</h2>
+    <h2 class="heading-5">Month by month</h2>
     <div class="course">
       <div class="timeline" id="timeline"></div>
-      <p class="small" id="timelineNote" style="margin:12px 0 0"></p>
-      <p class="stop" id="stopText" aria-live="polite" hidden></p>
+      <p class="small" id="timelineNote" style="margin-top:12px"></p>
+      <p class="stop body-3" id="stopText" aria-live="polite" hidden></p>
     </div>
 
-    <h2>What's in it</h2>
+    <h2 class="heading-5">What's in it</h2>
     <p class="small" id="priceNote">Roles are illustrative, to be confirmed by the brand's doctors.</p>
-    <div class="table-wrap">
+    <div class="table-wrap body-3">
       <table>
         <thead><tr><th scope="col">Product</th><th scope="col">Role</th><th scope="col">Cost over course</th><th scope="col">Why</th></tr></thead>
         <tbody id="productRows"></tbody>
@@ -392,34 +326,34 @@
     </div>
     <p class="small" id="leftOut" style="margin-top:12px" hidden></p>
 
-    <div class="actions">
-      <button type="button" class="btn primary" id="copyBtn">Copy summary</button>
-      <button type="button" class="btn" id="printBtn">Print / save as PDF</button>
-      <button type="button" class="btn" id="back2">Change budget</button>
-      <button type="button" class="btn" id="restart">Start over</button>
+    <div class="actions-row">
+      <button type="button" class="btn lg button-md" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn lg ghost button-md" id="printBtn">Print or save as PDF</button>
+      <button type="button" class="btn lg ghost button-md" id="back2">Change budget</button>
+      <button type="button" class="btn lg ghost button-md" id="restart">Start over</button>
     </div>
 
-    <p class="note"><strong>This is a budgeting aid, not medical advice. Your doctor's advice always comes first. Stop or change prescription medicines only with a doctor.</strong></p>
+    <p class="note body-3">This is a budgeting aid, not medical advice. Your doctor's advice always comes first. Stop or change prescription medicines only with a doctor.</p>
   </section>
 
   <details class="about">
     <summary>About this concept</summary>
-    <div class="inner">
+    <div class="inner body-3">
       <div>
         <h3>The problem</h3>
-        <p>Hair treatment takes about 5 months to show results, and many men quit midway, often because the monthly cost adds up and they didn't see it coming.</p>
+        <p>Hair treatment takes months to show results, and many men stop midway because the monthly cost adds up and they did not see it coming.</p>
       </div>
       <div>
         <h3>Who it is for</h3>
-        <p>Men starting or restarting hair-loss treatment on a tight or uncertain budget, such as students and early-career professionals.</p>
+        <p>Men starting or restarting hair loss treatment on a tight or uncertain budget, such as students and people early in their careers.</p>
       </div>
       <div>
         <h3>How it works</h3>
         <p>Pick your stage and monthly budget. The planner shows the total for the full course, checks month by month whether your budget keeps up, and builds the cheapest routine that keeps the core treatment going.</p>
       </div>
       <div>
-        <h3>The trade-off</h3>
-        <p>A brand might worry that customers buy fewer add-ons. The bet is that fewer people drop out midway, more people see results, and they stay customers for longer.</p>
+        <h3>The trade off</h3>
+        <p>A brand might worry that customers buy fewer extras. The bet is that fewer people drop out midway, more people see results, and they stay customers for longer. <a href="index.html#brand">Read the full case</a></p>
       </div>
     </div>
   </details>
@@ -428,7 +362,18 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer>
-  <div class="wrap">Independent concept project, not affiliated with Man Matters. <span id="footerPrices"></span></div>
+  <div class="wrap app cols">
+    <div class="caption-2">
+      <p>Independent concept project, not affiliated with Man Matters.</p>
+      <p id="footerPrices">Prices as listed on manmatters.com.</p>
+      <p>Privacy: your answers stay in your own browser. Nothing is collected.</p>
+    </div>
+    <nav class="caption-2" aria-label="Footer">
+      <a href="index.html">Overview</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
 </footer>
 
 <script src="app.js"></script>

@@ -10,97 +10,9 @@
 <meta property="og:description" content="See the full cost of a hair treatment course and the cheapest routine that keeps the core treatment going. Independent concept, not affiliated with Man Matters.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143461'/%3E%3Cpath d='M9 24c1-7 3-12 7-15M16 24c0-6 1-10 3-13M22 24c0-5-1-8-2-11' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
 <style>
-  /* Visual system: landing-page-design skill (type styles, spacing and radius tokens, motion curve). */
-  :root {
-    --ink: #1b2433;
-    --muted: #556070;
-    --navy: #143461;
-    --navy-2: #225396;
-    --tint: #f2f7fc;
-    --line: #d0def1;
-    --ok: #009853;
-    --warn: #e39b2d;
-    --warn-soft: #fdf1de;
-    --focus: #273be2;
-    --curve: cubic-bezier(0.22, 1, 0.36, 1);
-    --font: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
-    /* Spacing tokens */
-    --s-25: 2px; --s-50: 4px; --s-75: 8px; --s-100: 12px; --s-200: 16px; --s-300: 24px;
-    --s-400: 32px; --s-500: 40px; --s-600: 48px; --s-700: 64px; --s-800: 80px; --s-900: 96px;
-  }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--s-900); accent-color: var(--navy); }
-  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 24px; }
-  ::selection { background: #c9dcf6; color: var(--navy); }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { text-wrap: balance; }
-  p, li { text-wrap: pretty; }
-  a { color: var(--navy-2); text-underline-offset: 4px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-300); }
-  .num { font-variant-numeric: tabular-nums; }
-
-  /* Text styles (named, from the type scale) */
-  .heading-1 { font-size: 60px; line-height: 60px; font-weight: 600; letter-spacing: -0.025em; }
-  .heading-2 { font-size: 48px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; }
-  .heading-3 { font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; }
-  .heading-5 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
-  .heading-6 { font-size: 20px; line-height: 28px; font-weight: 600; }
-  .title-2 { font-size: 18px; line-height: 28px; font-weight: 500; }
-  .title-3 { font-size: 16px; line-height: 24px; font-weight: 500; }
-  .title-4 { font-size: 14px; line-height: 20px; font-weight: 500; }
-  .body-2 { font-size: 16px; line-height: 24px; font-weight: 500; }
-  .body-3 { font-size: 16px; line-height: 24px; font-weight: 400; }
-  .body-6 { font-size: 14px; line-height: 20px; font-weight: 400; }
-  .button-md { font-size: 16px; line-height: 24px; font-weight: 600; }
-  .button-sm { font-size: 14px; line-height: 20px; font-weight: 600; }
-  .caption-2 { font-size: 14px; line-height: 20px; font-weight: 400; }
-  .caption-3 { font-size: 12px; line-height: 16px; font-weight: 600; }
-  .caption-5 { font-size: 12px; line-height: 16px; font-weight: 400; }
-  .lead { font-size: 18px; line-height: 28px; font-weight: 400; color: var(--muted); }
-  .muted { color: var(--muted); }
-
-  .skip { position: absolute; left: var(--s-200); top: calc(-1 * var(--s-900)); z-index: 50; background: var(--navy); color: #fff; padding: var(--s-75) var(--s-100); border-radius: 8px; }
-  .skip:not(:focus) { clip: rect(0 0 0 0); width: 1px; height: 1px; overflow: hidden; }
-  .skip:focus { top: var(--s-200); }
-
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-75); padding: var(--s-75) var(--s-100); border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; text-decoration: none; cursor: pointer; white-space: nowrap; }
-  .btn:hover { background: var(--navy-2); border-color: var(--navy-2); }
-  .btn:active { transform: scale(0.98); }
-  .btn.lg { padding: var(--s-100) var(--s-300); border-radius: 12px; }
-  .btn.ghost { background: #fff; color: var(--navy); }
-  .btn.ghost:hover { background: var(--tint); }
-
-  /* Floating navigation */
-  .nav {
-    position: fixed; top: var(--s-200); left: 50%; transform: translateX(-50%); z-index: 20;
-    display: flex; align-items: center; gap: var(--s-300); padding: var(--s-75) var(--s-75) var(--s-75) var(--s-200);
-    background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    border: 1px solid rgba(20, 52, 97, 0.12); border-radius: 16px; box-shadow: 0 8px 24px rgb(20 52 97 / 0.08);
-    max-width: calc(100% - var(--s-400));
-  }
-  .brand { display: flex; align-items: center; gap: var(--s-75); color: var(--navy); text-decoration: none; white-space: nowrap; }
-  .brand svg { width: 24px; height: 24px; flex: none; }
-  .nav-links { display: flex; gap: var(--s-50); list-style: none; margin: 0; padding: 0; }
-  .nav-links a { display: block; white-space: nowrap; padding: var(--s-75) var(--s-100); border-radius: 8px; color: var(--ink); text-decoration: none; }
-  .nav-links a:hover { background: rgba(20, 52, 97, 0.06); }
-  .menu-btn { display: none; position: relative; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
-  .menu-btn span { position: absolute; left: 12px; width: 16px; height: 2px; border-radius: 2px; background: var(--navy); }
-  .menu-btn span:first-child { top: 15px; }
-  .menu-btn span:last-child { top: 23px; }
-  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .menu-panel {
-    position: fixed; inset: 0; z-index: 15; padding: var(--s-900) var(--s-300) var(--s-400);
-    background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-    display: flex; flex-direction: column; gap: var(--s-75);
-  }
-  .menu-panel a { padding: var(--s-100) 0; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-  .menu-panel .btn { margin-top: var(--s-300); border-bottom: 1px solid var(--navy); color: #fff; }
-
+  /* Landing page only. Tokens, text styles, buttons, nav and footer live in site.css. */
   /* Hero */
   .hero { padding: 144px 0 var(--s-900); }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--s-600); align-items: center; }
@@ -189,29 +101,21 @@
   .final .btn { margin-top: var(--s-400); background: #fff; color: var(--navy); border-color: #fff; }
   .final .btn:hover { background: var(--tint); }
 
-  footer { padding: var(--s-600) 0 var(--s-800); border-top: 1px solid var(--line); color: var(--muted); }
-  footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-300); }
-  footer p + p { margin-top: var(--s-75); }
-  footer nav a { margin-right: var(--s-200); }
 
   /* Motion: weighted curve, transform and opacity only */
   @media (prefers-reduced-motion: no-preference) {
-    .btn { transition: background-color 300ms var(--curve), transform 300ms var(--curve); }
-    .nav-links a, .months button { transition: background-color 300ms var(--curve), color 300ms var(--curve); }
-    .menu-btn span { transition: transform 500ms var(--curve); }
+    .months button { transition: background-color 300ms var(--curve), color 300ms var(--curve); }
     .strand { transition: transform 500ms var(--curve), opacity 500ms var(--curve); }
     .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--curve), transform 700ms var(--curve); }
     .js .reveal.in { opacity: 1; transform: none; }
     .js .bar span { transform: scaleX(0); transition: transform 800ms var(--curve) 200ms; }
     .js .compare.in .bar span { transform: scaleX(1); }
-    .menu-panel.open a { animation: link-in 500ms var(--curve) both; animation-delay: calc(var(--k) * 60ms); }
   }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 0; transition: opacity 300ms linear; }
     .js .reveal.in { opacity: 1; }
     .tagline .w { opacity: 1; transition: none; }
   }
-  @keyframes link-in { from { opacity: 0; transform: translateY(24px); } }
 
   /* Responsive */
   @media (max-width: 960px) {
@@ -219,12 +123,6 @@
     .hero { padding-top: 128px; }
   }
   @media (max-width: 760px) {
-    .nav-links, .nav .btn { display: none; }
-    .menu-btn { display: block; }
-    .nav { left: var(--s-200); right: var(--s-200); transform: none; justify-content: space-between; max-width: none; }
-    .heading-1 { font-size: 36px; line-height: 40px; }
-    .heading-2 { font-size: 30px; line-height: 36px; }
-    .heading-3 { font-size: 30px; line-height: 36px; }
     .benefits, .steps { grid-template-columns: 1fr; }
     section.block { padding: var(--s-800) 0; }
     .tagline { padding: var(--s-900) 0; }

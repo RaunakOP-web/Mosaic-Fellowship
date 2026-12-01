@@ -446,7 +446,7 @@ if (typeof document !== 'undefined') {
           '<span class="card-head"><span class="card-title">Stage ' + s.num + '</span><span class="radio" aria-hidden="true"></span></span>' +
           '<span class="card-text">' + esc(s.label) + '</span>' +
           '<span class="card-course"><span class="ticks" aria-hidden="true">' + ticks + '</span>' +
-          '<span class="card-meta">' + s.courseMonths + '-month course (assumed)</span></span>' +
+          '<span class="card-meta">' + s.courseMonths + ' month course (assumed)</span></span>' +
           '</span></label>';
       }).join('');
       $('stageCards').innerHTML = '<legend class="sr-only">Hair-loss stage</legend>' + html;
@@ -532,7 +532,7 @@ if (typeof document !== 'undefined') {
       if (!r) return;
       var M = r.months;
 
-      $('planContext').textContent = 'Stage ' + r.stage.num + ', ' + formatINR(r.budget) + ' a month, ' + M + '‑month course.';
+      $('planContext').textContent = 'Stage ' + r.stage.num + ', ' + formatINR(r.budget) + ' a month, ' + M + ' month course.';
 
       Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (i) {
         i.checked = i.value === r.mode;
@@ -597,7 +597,7 @@ if (typeof document !== 'undefined') {
           parts.push('<p>' + (r.minimumBudget !== null
             ? 'To keep the core treatment going the whole course you\'d need about <strong>' + formatINR(r.minimumBudget) + ' per month</strong>.'
             : 'Even at ' + formatINR(DATA.budgetSearch.max) + ' a month this routine has gaps.') +
-            ' A doctor can suggest lower-cost options.</p>');
+            ' A doctor can suggest cheaper options.</p>');
         }
       }
       el.innerHTML = (r.sim.gapMonths === 0 ? ICON_OK : ICON_WARN) + '<div class="msg-body">' + parts.join('') + '</div>';
