@@ -13,6 +13,20 @@ function plan(stage, mode) { return A.planProducts(stage, mode); }
 function cost(stage, mode, owned) { return A.totalCost(plan(stage, mode), M(stage), owned || []); }
 function isMoney(n) { return typeof n === 'number' && isFinite(n) && n >= 0; }
 
+// The brief's expected numbers were written for these sample prices, so the
+// spec checks run against them first. The real catalogue is checked after.
+var REAL = A.DATA.products.slice();
+var SAMPLE = [
+  { id: 'minoxidil', name: 'Minoxidil 5% solution', size: '180 ml', role: 'core', packPrice: 900, packLastsMonths: 3, stages: [1, 2, 3], reason: 'r', needsDoctor: false },
+  { id: 'rx', name: 'Prescription treatment', size: '', role: 'core', packPrice: 0, packLastsMonths: 1, stages: [1, 2, 3], reason: 'r', needsDoctor: true },
+  { id: 'gummies', name: 'Biotin and multivitamin gummies', size: '1 month', role: 'supporting', packPrice: 500, packLastsMonths: 1, stages: [1, 2, 3], reason: 'r', needsDoctor: false },
+  { id: 'shampoo', name: 'Anti-hair-fall shampoo', size: '1 month', role: 'supporting', packPrice: 400, packLastsMonths: 1, stages: [1, 2, 3], reason: 'r', needsDoctor: false },
+  { id: 'serum', name: 'Hair serum', size: '1 month', role: 'optional', packPrice: 700, packLastsMonths: 1, stages: [2, 3], reason: 'r', needsDoctor: false }
+];
+function useProducts(list) { A.DATA.products.length = 0; Array.prototype.push.apply(A.DATA.products, list); }
+useProducts(SAMPLE);
+console.log('--- Spec checks (sample prices from the brief) ---');
+
 // --- totalCost / averageMonthly with the sample data, nothing owned ---
 var full2 = plan(2, 'full');
 check('Stage 2 course is 5 months', M(2) === 5, M(2));
@@ -83,38 +97,53 @@ check('formatINR never shows NaN or negative', A.formatINR(NaN) === '₹0' && A.
 check('sanitizeBudget clamps and handles junk', A.sanitizeBudget('abc') === 1000 && A.sanitizeBudget(-50) === 300 && A.sanitizeBudget(99999) === 5000 && A.sanitizeBudget(1234) === 1200);
 
 // --- No NaN / negative money across every combination ---
-var budgets = [0, 300, 1000, 5000];
-var allIds = A.DATA.products.filter(function (p) { return !p.needsDoctor; }).map(function (p) { return p.id; });
-var ownedSets = [];
-for (var mask = 0; mask < (1 << allIds.length); mask++) {
-  ownedSets.push(allIds.filter(function (_, i) { return mask & (1 << i); }));
-}
-var bad = [], combos = 0;
-A.DATA.stages.forEach(function (s) {
-  ['full', 'minimum'].forEach(function (mode) {
-    budgets.forEach(function (b) {
-      ownedSets.forEach(function (owned) {
-        combos++;
-        var p = plan(s.num, mode);
-        var t = A.totalCost(p, s.courseMonths, owned);
-        var avg = A.averageMonthly(t, s.courseMonths);
-        var sim = A.simulate(p, b, owned, s.courseMonths);
-        var mbx = A.minimumBudgetFor(p, s.courseMonths, owned);
-        var r = A.buildPlan(s.num, b, owned, mode);
-        var summary = A.buildSummary(s.num, b, owned, mode);
-        var nums = [t, avg, sim.totalSpent, sim.leftoverBalance, sim.monthsCovered, r.total, r.average]
-          .concat(sim.spendByMonth, sim.cumulativeSpent);
-        if (mbx !== null) nums.push(mbx);
-        var cumOk = sim.cumulativeSpent.every(function (c, i) { return c <= b * (i + 1); });
-        var textOk = !/NaN|undefined|-₹|₹-/.test(summary);
-        if (!nums.every(isMoney) || !cumOk || !textOk || sim.monthStatus.length !== s.courseMonths) {
-          bad.push(s.id + '/' + mode + '/' + b + '/[' + owned.join(',') + ']');
-        }
+function noBadMoney(label) {
+  var budgets = [0, 300, 1000, 5000];
+  var allIds = A.DATA.products.filter(function (p) { return !p.needsDoctor; }).map(function (p) { return p.id; });
+  var ownedSets = [];
+  for (var mask = 0; mask < (1 << allIds.length); mask++) {
+    ownedSets.push(allIds.filter(function (_, i) { return mask & (1 << i); }));
+  }
+  var bad = [], combos = 0;
+  A.DATA.stages.forEach(function (s) {
+    ['full', 'minimum'].forEach(function (mode) {
+      budgets.forEach(function (b) {
+        ownedSets.forEach(function (owned) {
+          combos++;
+          var p = plan(s.num, mode);
+          var t = A.totalCost(p, s.courseMonths, owned);
+          var avg = A.averageMonthly(t, s.courseMonths);
+          var sim = A.simulate(p, b, owned, s.courseMonths);
+          var mbx = A.minimumBudgetFor(p, s.courseMonths, owned);
+          var r = A.buildPlan(s.num, b, owned, mode);
+          var summary = A.buildSummary(s.num, b, owned, mode);
+          var nums = [t, avg, sim.totalSpent, sim.leftoverBalance, sim.monthsCovered, r.total, r.average]
+            .concat(sim.spendByMonth, sim.cumulativeSpent);
+          if (mbx !== null) nums.push(mbx);
+          var cumOk = sim.cumulativeSpent.every(function (c, i) { return c <= b * (i + 1); });
+          var textOk = !/NaN|undefined|-₹|₹-/.test(summary);
+          if (!nums.every(isMoney) || !cumOk || !textOk || sim.monthStatus.length !== s.courseMonths) {
+            bad.push(s.id + '/' + mode + '/' + b + '/[' + owned.join(',') + ']');
+          }
+        });
       });
     });
   });
-});
-check('No NaN, negative money or overspend across ' + combos + ' stage x mode x budget x owned combinations', bad.length === 0, bad.slice(0, 5).join('; '));
+  check(label + ': no NaN, negative money or overspend across ' + combos + ' stage x mode x budget x owned combinations', bad.length === 0, bad.slice(0, 5).join('; '));
+}
+noBadMoney('Sample prices');
+
+// --- Real Man Matters catalogue (prices checked 1 Dec 2026) ---
+useProducts(REAL);
+console.log('--- Real catalogue checks ---');
+check('Real data: every product has a name, size and price', A.DATA.products.every(function (p) { return p.name && (p.needsDoctor || (p.size && p.packPrice > 0)); }));
+check('Real data: stage 2 full = 699x5 + 549x5 + 429x3 + 649x5 = 10,772', cost(2, 'full') === 10772, cost(2, 'full'));
+check('Real data: stage 2 minimum = 699x5 = 3,495', cost(2, 'minimum') === 3495, cost(2, 'minimum'));
+check('Real data: stage 1 full (no serum) = 699x3 + 549x3 + 429x2 = 4,602', cost(1, 'full') === 4602, cost(1, 'full'));
+var mbReal = A.minimumBudgetFor(plan(2, 'minimum'), 5, []);
+check('Real data: minimum budget for stage 2 core is 700 (' + mbReal + ')', mbReal === 700 && A.simulate(plan(2, 'minimum'), 650, [], 5).gapMonths > 0);
+check('Real data: summary names the price source and date', /manmatters\.com on 1 Dec 2026/.test(A.buildSummary(2, 1000, [], 'full')));
+noBadMoney('Real prices');
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

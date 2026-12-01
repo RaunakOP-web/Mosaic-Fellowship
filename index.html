@@ -195,8 +195,6 @@
   .month .seg.ok { background: var(--ok); }
   .month .seg.gap { background: var(--warn-soft); box-shadow: inset 0 0 0 1.5px var(--warn); }
   .month .mlabel { font-weight: 600; font-size: var(--t-base); line-height: 1.3; }
-  .month .mstate { font-size: var(--t-xs); color: var(--muted); }
-  .month.gap .mstate { color: var(--warn-ink); font-weight: 600; }
   .month .mspend { font-size: var(--t-xs); color: var(--muted); }
   .month:hover { border-color: var(--navy-3); }
   .month[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy), var(--shadow-1); }
@@ -210,9 +208,7 @@
   th { font-size: var(--t-xs); font-weight: 600; color: var(--muted); border-bottom-color: var(--line); }
   .pname { display: block; font-weight: 600; }
   .sub { display: block; margin-top: 2px; font-size: var(--t-xs); line-height: 1.45; color: var(--muted); }
-  .sub em { font-style: normal; color: var(--warn-ink); }
-  tr.excluded td { color: #8590a0; }
-  tr.excluded .tag { opacity: .55; }
+  .sub s { color: #8590a0; }
   .doctor { color: var(--muted); font-style: italic; }
   .tag { display: inline-block; font-size: var(--t-2xs); font-weight: 600; line-height: 1.4; letter-spacing: .04em; padding: 2px 8px; border-radius: 6px; }
   .tag-core { background: var(--navy); color: #fff; }
@@ -248,7 +244,7 @@
     .pv-cells i { transition: background-color .2s ease-out, box-shadow .2s ease-out; }
 
     .timeline.play .seg { animation: fill-up .5s var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms + var(--j) * 45ms); }
-    .timeline.play .mstate, .timeline.play .mspend { animation: fade-in .3s ease-out backwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
+    .timeline.play .mspend { animation: fade-in .3s ease-out backwards; animation-delay: calc(var(--i) * 90ms + 250ms); }
     .timeline.play .marker { animation: marker-in .5s var(--ease-out) backwards; animation-delay: var(--marker-delay, 700ms); }
     .stop:not([hidden]) { animation: fade-in .2s ease-out; }
     .toast.show { animation: toast-in .35s var(--ease-out); }
@@ -292,7 +288,7 @@
     .timeline { gap: 6px; }
     .month { min-height: 132px; padding: 8px 2px; border-radius: var(--r-s); }
     .month .bar { width: 64%; height: 52px; }
-    .month .mspend, .month .mstate, .marker { font-size: var(--t-2xs); }
+    .month .mspend, .marker { font-size: var(--t-2xs); }
     .month .mlabel { font-size: var(--t-sm); }
   }
 
@@ -382,18 +378,18 @@
     <div class="course">
       <div class="timeline" id="timeline"></div>
       <p class="small" id="timelineNote" style="margin:12px 0 0"></p>
-      <p class="small" id="timelineKey" style="margin:4px 0 0"></p>
       <p class="stop" id="stopText" aria-live="polite" hidden></p>
     </div>
 
     <h2>What's in it</h2>
-    <p class="small">CORE / SUPPORTING / OPTIONAL tags are illustrative, to be confirmed by the brand's doctors. All prices are sample prices: replace with real prices.</p>
+    <p class="small" id="priceNote">Roles are illustrative, to be confirmed by the brand's doctors.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Product</th><th scope="col">Role</th><th scope="col">Cost over course</th><th scope="col">Why</th></tr></thead>
         <tbody id="productRows"></tbody>
       </table>
     </div>
+    <p class="small" id="leftOut" style="margin-top:12px" hidden></p>
 
     <div class="actions">
       <button type="button" class="btn primary" id="copyBtn">Copy summary</button>
@@ -431,7 +427,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer>
-  <div class="wrap">Independent concept project, not affiliated with Man Matters. All prices shown are sample prices.</div>
+  <div class="wrap">Independent concept project, not affiliated with Man Matters. <span id="footerPrices"></span></div>
 </footer>
 
 <script src="app.js"></script>

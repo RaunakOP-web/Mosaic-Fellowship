@@ -1,6 +1,6 @@
 /*
  * Routine Planner: an independent student concept project.
- * Not affiliated with Man Matters. No logos, no trademarks, no real prices.
+ * Not affiliated with Man Matters. No logos or brand assets are used.
  *
  * Plain JavaScript, no modules, no imports, no network calls.
  * - The DATA object below is the only source of stages, products and prices.
@@ -12,10 +12,16 @@
  * DATA: edit this object to change stages, products or prices.
  * Everything in the app reads from here.
  *
- * ALL PRICES ARE SAMPLE PRICES. Replace them with real prices before use.
- * courseMonths values are editable assumptions, not medical guidance.
+ * Product names and prices were copied by hand from manmatters.com on
+ * 1 Dec 2026. Prices change often: update packPrice / listPrice and
+ * priceCheckedOn together. courseMonths are editable assumptions, not
+ * medical guidance.
  * ========================================================================= */
 var DATA = {
+  // Where the prices came from, shown in the UI and in the copied summary.
+  priceSource: 'manmatters.com',
+  priceCheckedOn: '1 Dec 2026',
+
   // Results usually start to appear around these months (used for the timeline marker).
   resultsWindow: { from: 4, to: 5 },
 
@@ -33,58 +39,67 @@ var DATA = {
   ],
 
   // Products. role: "core" | "supporting" | "optional".
-  // packPrice is in ₹ (SAMPLE price). packLastsMonths = how long one pack lasts.
-  // stages = which stage numbers the product applies to.
+  // packPrice = selling price in ₹; listPrice = MRP shown struck through on the site.
+  // packLastsMonths = how long one pack lasts. stages = stage numbers it applies to.
   // needsDoctor = true means it is excluded from every calculation.
   products: [
     {
       id: 'minoxidil',
-      name: 'Minoxidil 5% solution',
+      name: 'Growmax 5% Minoxidil + Procapil',
+      size: '60 ml',
       role: 'core',
-      packPrice: 900,
-      packLastsMonths: 3, // a 180 ml bottle used at 2 ml per day lasts 90 days
+      packPrice: 699,
+      listPrice: 799,
+      packLastsMonths: 1, // the product page says "60 ml - One month's supply"
       stages: [1, 2, 3],
-      reason: 'The main topical treatment; it only works while you keep using it.',
+      reason: 'Main treatment; works only while you keep using it.',
       needsDoctor: false
     },
     {
       id: 'rx',
-      name: 'Prescription treatment (doctor decides)',
+      name: 'Prescription treatment',
+      size: '',
       role: 'core',
       packPrice: 0,
       packLastsMonths: 1,
       stages: [1, 2, 3],
-      reason: 'Only a doctor can decide whether you need this and what it costs.',
+      reason: 'Only a doctor can decide if you need it.',
       needsDoctor: true
     },
     {
       id: 'gummies',
-      name: 'Biotin and multivitamin gummies',
+      name: 'Biotin Hair Gummies',
+      size: '30 gummies',
       role: 'supporting',
-      packPrice: 500,
-      packLastsMonths: 1,
+      packPrice: 549,
+      listPrice: 699,
+      packLastsMonths: 1, // one gummy a day
       stages: [1, 2, 3],
       reason: 'Helps mainly if you are deficient.',
       needsDoctor: false
     },
     {
       id: 'shampoo',
-      name: 'Anti-hair-fall shampoo',
+      name: 'DHT Blocking Shampoo',
+      size: '300 ml',
       role: 'supporting',
-      packPrice: 400,
-      packLastsMonths: 1,
+      packPrice: 429,
+      listPrice: 499,
+      packLastsMonths: 2, // assumption: washing 2-3 times a week
       stages: [1, 2, 3],
-      reason: 'Supports scalp care; not a treatment on its own.',
+      reason: 'Scalp care; not a treatment on its own.',
       needsDoctor: false
     },
     {
       id: 'serum',
-      name: 'Hair serum',
+      name: 'Advanced Hair Serum',
+      size: '30 ml',
       role: 'optional',
-      packPrice: 700,
-      packLastsMonths: 1,
+      packPrice: 649,
+      listPrice: 799,
+      packLastsMonths: 1, // sold as a one-month pack
       stages: [2, 3],
-      reason: 'A nice-to-have for styling and feel; not essential to the course.',
+      reason: 'Nice to have; not essential.',
       needsDoctor: false
     }
   ]
@@ -303,12 +318,17 @@ function buildPlan(stage, monthlyBudget, owned, mode) {
   };
 }
 
+/** Product name with its pack size, e.g. "Advanced Hair Serum (30 ml)". */
+function productLabel(p) {
+  return p.size ? p.name + ' (' + p.size + ')' : p.name;
+}
+
 /** Plain-text summary used by "Copy summary". */
 function buildSummary(stage, monthlyBudget, owned, mode) {
   var r = buildPlan(stage, monthlyBudget, owned, mode);
   if (!r) return '';
   var lines = [];
-  lines.push('Routine Planner summary (independent concept, sample prices)');
+  lines.push('Routine Planner summary (independent concept, not affiliated with Man Matters)');
   lines.push('Stage: ' + r.stage.label + ' (course of ' + r.months + ' months, assumed)');
   lines.push('Monthly budget: ' + formatINR(r.budget));
   lines.push('Routine: ' + (r.mode === 'minimum' ? 'Minimum effective routine' : 'Full routine'));
@@ -317,7 +337,7 @@ function buildSummary(stage, monthlyBudget, owned, mode) {
   lines.push('');
   lines.push('Plan:');
   r.plan.forEach(function (p) {
-    lines.push('- ' + p.name + ' [' + p.role.toUpperCase() + ']: ' + formatINR(productCourseCost(p, r.months, owned)) + ' over the course');
+    lines.push('- ' + productLabel(p) + ' [' + p.role.toUpperCase() + ']: ' + formatINR(productCourseCost(p, r.months, owned)) + ' over the course');
   });
   DATA.products.filter(function (p) { return p.needsDoctor && p.stages.indexOf(r.stage.num) !== -1; }).forEach(function (p) {
     lines.push('- ' + p.name + ': Doctor decides, cost not included');
@@ -329,7 +349,7 @@ function buildSummary(stage, monthlyBudget, owned, mode) {
     lines.push('To keep the core treatment going the whole course: about ' + formatINR(r.minimumBudget) + ' per month');
   }
   lines.push('');
-  lines.push('All prices are sample prices. CORE/SUPPORTING tags are illustrative, to be confirmed by the brand\'s doctors.');
+  lines.push('Prices as listed on ' + DATA.priceSource + ' on ' + DATA.priceCheckedOn + '; they may have changed. CORE/SUPPORTING tags are illustrative, to be confirmed by the brand\'s doctors.');
   lines.push('This is a budgeting aid, not medical advice. Your doctor\'s advice always comes first. Stop or change prescription medicines only with a doctor.');
   return lines.join('\n');
 }
@@ -460,8 +480,8 @@ if (typeof document !== 'undefined') {
       $('ownedList').innerHTML = items.map(function (p) {
         var checked = state.owned.indexOf(p.id) !== -1 ? ' checked' : '';
         return '<label class="check"><input type="checkbox" value="' + esc(p.id) + '"' + checked + '>' +
-          '<span class="check-name">' + esc(p.name) + '</span>' +
-          '<span class="check-price">' + formatINR(p.packPrice) + ' <small>sample</small></span></label>';
+          '<span class="check-name">' + esc(productLabel(p)) + '</span>' +
+          '<span class="check-price">' + formatINR(p.packPrice) + '</span></label>';
       }).join('');
     }
     // Live preview under the slider: how many months each routine covers at this budget.
@@ -512,8 +532,7 @@ if (typeof document !== 'undefined') {
       if (!r) return;
       var M = r.months;
 
-      $('planContext').textContent = 'Stage ' + r.stage.num + ': ' + r.stage.label + '. ' +
-        formatINR(r.budget) + ' a month, ' + M + '‑month course (assumed).';
+      $('planContext').textContent = 'Stage ' + r.stage.num + ', ' + formatINR(r.budget) + ' a month, ' + M + '‑month course.';
 
       Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (i) {
         i.checked = i.value === r.mode;
@@ -522,29 +541,27 @@ if (typeof document !== 'undefined') {
 
       setTotal(r.total);
       $('headAvg').textContent = formatINR(r.average);
-      $('headMode').textContent = r.mode === 'minimum' ? 'Minimum effective routine' : 'Full routine';
+      $('headMode').textContent = r.mode === 'minimum' ? 'Minimum routine' : 'Full routine';
       $('headMonths').textContent = String(M);
       $('headBudget').textContent = formatINR(r.budget * M);
 
       renderBudgetMessage(r);
 
+      // Only the products in this routine, plus the doctor row.
       var owned = state.owned;
-      var rows = sortByRole(DATA.products.filter(function (p) { return p.stages.indexOf(r.stage.num) !== -1; }));
+      var rows = sortByRole(DATA.products.filter(function (p) {
+        return p.stages.indexOf(r.stage.num) !== -1 && (p.needsDoctor || r.plan.indexOf(p) !== -1);
+      }));
       $('productRows').innerHTML = rows.map(function (p) {
-        var inPlan = r.plan.indexOf(p) !== -1;
-        var costCell;
-        if (p.needsDoctor) {
-          costCell = '<span class="doctor">Doctor decides, cost not included</span>';
-        } else if (!inPlan) {
-          costCell = '<span class="muted">Not in this routine</span>';
-        } else {
-          var own = ownedHas(owned, p.id) ? '<span class="sub">1 pack already owned</span>' : '';
-          costCell = '<strong class="num">' + formatINR(productCourseCost(p, M, owned)) + '</strong>' + own;
-        }
+        var costCell = p.needsDoctor
+          ? '<span class="doctor">Doctor decides, cost not included</span>'
+          : '<strong class="num">' + formatINR(productCourseCost(p, M, owned)) + '</strong>' +
+            (ownedHas(owned, p.id) ? '<span class="sub">1 pack owned</span>' : '');
         var price = p.needsDoctor ? '' :
-          '<span class="sub">' + formatINR(p.packPrice) + ' per pack, lasts ' + packMonths(p) + ' mo ' +
-          '<em>(sample price, replace with real price)</em></span>';
-        return '<tr class="' + (inPlan || p.needsDoctor ? '' : 'excluded') + '">' +
+          '<span class="sub">' + esc(p.size) + ', ' + formatINR(p.packPrice) +
+          (p.listPrice > p.packPrice ? ' <s>' + formatINR(p.listPrice) + '</s>' : '') +
+          ', lasts ' + packMonths(p) + (packMonths(p) === 1 ? ' month' : ' months') + '</span>';
+        return '<tr>' +
           '<td data-label="Product"><span class="pname">' + esc(p.name) + '</span>' + price + '</td>' +
           '<td data-label="Role">' + roleTag(p.role) + '</td>' +
           '<td data-label="Cost over course">' + costCell + '</td>' +
@@ -552,57 +569,40 @@ if (typeof document !== 'undefined') {
           '</tr>';
       }).join('');
 
+      var left = DATA.products.filter(function (p) {
+        return !p.needsDoctor && p.stages.indexOf(r.stage.num) !== -1 && r.plan.indexOf(p) === -1;
+      });
+      $('leftOut').textContent = left.length
+        ? 'Left out of this routine: ' + left.map(function (p) { return p.name; }).join(', ') + '.'
+        : '';
+      $('leftOut').hidden = !left.length;
+
       renderTimeline(r);
       renderStopText(r);
     }
 
     function renderBudgetMessage(r) {
       var M = r.months, el = $('budgetMsg'), parts = [];
-      var minNote = r.minimumBudget !== null
-        ? 'To keep the core treatment going the whole course you\'d need about <strong>' + formatINR(r.minimumBudget) + ' per month</strong>.'
-        : 'Even at ' + formatINR(DATA.budgetSearch.max) + ' per month this routine would have gaps with these prices.';
-
       if (r.sim.gapMonths === 0) {
         el.className = 'msg ok';
-        parts.push('<p><strong>Your budget covers every month of this routine.</strong> Over ' + M +
-          ' months you\'d spend ' + formatINR(r.sim.totalSpent) + ' and have about ' +
+        parts.push('<p><strong>Your budget covers all ' + M + ' months.</strong> About ' +
           formatINR(r.sim.leftoverBalance) + ' left over.</p>');
-        if (r.mode === 'full') {
-          parts.push('<p class="small">The minimum effective routine would cost ' +
-            formatINR(totalCost(planProducts(r.stage.num, 'minimum'), M, state.owned)) + ' for the course, if you want to save more.</p>');
-        }
       } else {
         el.className = 'msg warn';
-        parts.push('<p><strong>At ' + formatINR(r.budget) + ' per month, this routine is covered for ' +
-          r.sim.monthsCovered + ' of ' + M + ' months.</strong></p>');
-        if (r.mode === 'full') {
-          var coreCovered = coreMonthsCovered(r);
-          if (coreCovered > r.sim.monthsCovered) {
-            parts.push('<p class="small">The core treatment on its own is covered in ' + coreCovered + ' of ' + M +
-              ' months; the gaps come mostly from the supporting and optional products.</p>');
-          }
-        }
+        parts.push('<p><strong>Your budget covers ' + r.sim.monthsCovered + ' of ' + M + ' months.</strong></p>');
         if (r.mode === 'full' && r.simMinimum.gapMonths === 0) {
-          parts.push('<p>The <strong>minimum effective routine fits your budget</strong> for the whole course. ' +
-            '<button type="button" class="linkbtn" id="switchMin">Switch to minimum routine</button></p>');
+          parts.push('<p>The minimum routine fits your budget. ' +
+            '<button type="button" class="linkbtn" id="switchMin">Switch to it</button></p>');
         } else {
-          parts.push('<p>' + minNote + '</p>');
-          if (r.sim.firstGapMonth === 1) {
-            parts.push('<p class="small">Most of the cost lands in month 1, when the first pack is bought. Saving up a little before you start also works.</p>');
-          }
-          parts.push('<p>It\'s worth speaking to a doctor about lower-cost options that keep the treatment going.</p>');
+          parts.push('<p>' + (r.minimumBudget !== null
+            ? 'To keep the core treatment going the whole course you\'d need about <strong>' + formatINR(r.minimumBudget) + ' per month</strong>.'
+            : 'Even at ' + formatINR(DATA.budgetSearch.max) + ' a month this routine has gaps.') +
+            ' A doctor can suggest lower-cost options.</p>');
         }
       }
       el.innerHTML = (r.sim.gapMonths === 0 ? ICON_OK : ICON_WARN) + '<div class="msg-body">' + parts.join('') + '</div>';
       var sw = $('switchMin');
       if (sw) sw.addEventListener('click', function () { setMode('minimum'); $('modeMin').focus(); });
-    }
-
-    function coreMonthsCovered(r) {
-      var coreIds = r.plan.filter(function (p) { return p.role === 'core'; }).map(function (p) { return p.id; });
-      return r.sim.productStatus.filter(function (st) {
-        return coreIds.every(function (id) { return st[id] !== 'gap'; });
-      }).length;
     }
 
     function renderTimeline(r) {
@@ -631,21 +631,17 @@ if (typeof document !== 'undefined') {
         }).join('');
         html += '<button type="button" class="month ' + st + '" data-month="' + i + '"' +
           ' style="grid-column:' + i + ';--i:' + (i - 1) + '" aria-pressed="' + (sel ? 'true' : 'false') + '"' +
-          ' aria-label="Month ' + i + ': ' + (st === 'covered' ? 'covered' : 'gap') + '. Show what happens if you stop here.">' +
+          ' aria-label="Month ' + i + ': ' + (st === 'covered' ? 'covered' : 'gap') + ', ' + formatINR(spent) + ' spent. Show what happens if you stop here.">' +
           '<span class="bar" aria-hidden="true">' + segs + '</span>' +
           '<span class="mlabel">M' + i + '</span>' +
-          '<span class="mstate">' + (st === 'covered' ? 'covered' : 'gap') + '</span>' +
           '<span class="mspend num">' + (spent > 0 ? formatINR(spent) : '&nbsp;') + '</span>' +
           '</button>';
       }
       tl.innerHTML = html;
 
       $('timelineNote').textContent = M < W.from
-        ? 'Results usually start to appear around months ' + W.from + ' to ' + W.to + ', which is after this ' + M + '-month course. Ask your doctor what to expect.'
-        : 'Tap a month to see what stopping there would mean. Amounts are what you\'d spend that month.';
-      $('timelineKey').textContent = r.plan.length > 1
-        ? 'Each bar stacks the products in this routine, bottom to top: ' + r.plan.map(function (p) { return p.name; }).join(', ') + '.'
-        : '';
+        ? 'Results usually show around months ' + W.from + ' to ' + W.to + ', after this course. Ask your doctor what to expect.'
+        : 'Tap a month to see what stopping there means.';
     }
 
     function renderStopText(r) {
@@ -655,20 +651,19 @@ if (typeof document !== 'undefined') {
       el.hidden = false;
       var spent = r.sim.cumulativeSpent[i - 1] || 0;
       var W = DATA.resultsWindow, M = r.months;
-      var msg = 'If you stop here (after month ' + i + '): you\'d have spent ' + formatINR(spent) +
-        ' on this routine, with ' + countCovered(r.sim, i) + ' of ' + i + ' months fully covered. ';
+      var msg = 'If you stop after month ' + i + ': ' + formatINR(spent) + ' spent. ';
       if (i < W.from) {
-        msg += 'Results usually haven\'t appeared yet at this point, so that spend may not have had time to show. If cost is the reason, talk to a doctor about lower-cost options first.';
+        msg += 'Results usually haven\'t appeared yet. If cost is the reason, ask a doctor about cheaper options first.';
       } else if (i < M) {
-        msg += 'This is around when results usually start to appear, so stopping now may mean missing most of the benefit. Speak to your doctor before stopping.';
+        msg += 'Results are usually just starting. Speak to your doctor before stopping.';
       } else if (countCovered(r.sim, i) === M) {
-        msg += 'That completes the planned ' + M + '-month course. Your doctor can advise on what comes next.';
+        msg += 'That completes the course. Your doctor can advise on what comes next.';
       } else {
-        msg += 'That is the end of the planned ' + M + '-month course, but with gaps along the way the routine didn\'t get a full run. Your doctor can advise on what comes next.';
+        msg += 'That is the end of the course, but gaps meant it didn\'t get a full run.';
       }
       el.textContent = msg;
     }
-    function countCovered(sim, upTo) {
+function countCovered(sim, upTo) {
       var n = 0;
       for (var k = 0; k < upTo; k++) if (sim.monthStatus[k] === 'covered') n++;
       return n;
@@ -722,6 +717,9 @@ if (typeof document !== 'undefined') {
     function init() {
       var warn = $('loadWarning');
       if (warn) warn.hidden = true;
+      var priceLine = 'Prices as listed on ' + DATA.priceSource + ' on ' + DATA.priceCheckedOn + '; they may have changed.';
+      $('priceNote').textContent = 'Roles are illustrative, to be confirmed by the brand\'s doctors. ' + priceLine;
+      $('footerPrices').textContent = priceLine;
       load();
       renderStages();
       renderBudget();
