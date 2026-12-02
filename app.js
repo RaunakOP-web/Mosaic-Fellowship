@@ -1,5 +1,5 @@
 /*
- * Routine Planner: an independent student concept project.
+ * Rootline: an independent student concept project.
  * Not affiliated with Man Matters. No logos or brand assets are used.
  *
  * Plain JavaScript, no modules, no imports, no network calls.
@@ -328,7 +328,7 @@ function buildSummary(stage, monthlyBudget, owned, mode) {
   var r = buildPlan(stage, monthlyBudget, owned, mode);
   if (!r) return '';
   var lines = [];
-  lines.push('Routine Planner summary (independent concept, not affiliated with Man Matters)');
+  lines.push('Rootline summary (independent concept, not affiliated with Man Matters)');
   lines.push('Stage: ' + r.stage.label + ' (course of ' + r.months + ' months, assumed)');
   lines.push('Monthly budget: ' + formatINR(r.budget));
   lines.push('Routine: ' + (r.mode === 'minimum' ? 'Minimum effective routine' : 'Full routine'));

@@ -1,5 +1,5 @@
 /*
- * Landing page behaviour for Routine Planner (plain JS, no modules).
+ * Landing page behaviour for Rootline (plain JS, no modules).
  * Reads every price and course length from DATA in app.js so the page
  * stays in sync with the planner.
  */

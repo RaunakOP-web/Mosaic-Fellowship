@@ -1,4 +1,4 @@
-/* Routine Planner tests. Run: node test.js  (no dependencies) */
+/* Rootline tests. Run: node test.js  (no dependencies) */
 'use strict';
 
 var A = require('./app.js');

@@ -1,4 +1,4 @@
-# Routine Planner
+# Rootline
 
 An independent student concept for an Indian men's hair-care brand, built for a placement interview.
 **Independent concept project, not affiliated with Man Matters.** No logos or brand assets are used.
@@ -6,7 +6,7 @@ An independent student concept for an Indian men's hair-care brand, built for a 
 ## What it is
 
 Hair treatment takes about 5 months to show results, and many men quit midway because of cost.
-Routine Planner asks two questions (your hair-loss stage and your monthly budget) and then:
+Rootline asks two questions (your hair-loss stage and your monthly budget) and then:
 
 - shows the **true total cost** of the whole course and the average per month;
 - simulates month by month whether your budget keeps the routine going (green = covered, amber = gap);
@@ -93,7 +93,7 @@ Example with the 1 Dec 2026 prices, stage 2 (5 months): full routine ₹10,772 (
 
 - **Problem:** Hair treatment takes about 5 months to show results, but many men quit in months 2 to 3, usually because of cost. They stop before anything works, then decide the products don't work.
 - **Insight:** People don't quit because the monthly price is high. They quit because they never saw the total cost upfront, and the basket was bigger than it needed to be. Supplements and serums crowd out the one product that matters.
-- **Solution:** Routine Planner. Two inputs, stage and budget. It shows the honest total for the full course, simulates month by month whether the budget holds, and builds the minimum effective routine that keeps the core treatment going until results appear. If the budget falls short, it says so calmly and points to a doctor for lower-cost options.
+- **Solution:** Rootline. Two inputs, stage and budget. It shows the honest total for the full course, simulates month by month whether the budget holds, and builds the minimum effective routine that keeps the core treatment going until results appear. If the budget falls short, it says so calmly and points to a doctor for lower-cost options.
 - **Trade-off:** A brand may worry that customers buy fewer add-ons. The bet is that fewer drop-outs mean more people see results, and results create trust, reviews and long-term customers worth more than one extra serum.
 - **Next steps:** Validate stages and roles with the brand's doctors, keep prices in sync with the live catalogue, A/B test against the current cart to measure month-3 retention, and add reminders before each refill is due.
 

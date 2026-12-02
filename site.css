@@ -1,5 +1,5 @@
 /*
- * Routine Planner design system, shared by every page.
+ * Rootline design system, shared by every page.
  * Built on the landing-page-design skill: named text styles from the type
  * scale, spacing tokens, Tailwind radii, flat backgrounds, one motion curve.
  * Page-specific styles stay in each page's own <style> block.
